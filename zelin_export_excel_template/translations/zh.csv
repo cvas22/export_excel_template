@@ -1,0 +1,7 @@
+Export Excel,导出Excel
+Export Excel Template,导出Excel
+Excel Export Template,Excel导出模板
+Template File,模板文件
+Select Language,选择语言
+Is Multi Language,多语言
+"If ticked, user must select language in a popup before export to excel, in Excel template wrap labels in translate function _ e.g {{_('Item Code')}} as needed","如果勾选导出Excel时用户需选择语言，同时Excel模板中需调用_()函数翻译标签，类似这样{{_('Item Code')}}"
