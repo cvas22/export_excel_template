@@ -1,8 +1,10 @@
+import tempfile
 import frappe
 from frappe import _
 from frappe.utils import strip_html
 from frappe.translate import print_language
 import os, json, re, openpyxl
+from docxtpl import DocxTemplate
 from openpyxl.drawing.image import Image
 from openpyxl.utils import get_column_letter
 from io import BytesIO
@@ -20,18 +22,73 @@ def export_data(doc, template_file, template_name='', language=None):
         bench_path = frappe.utils.get_bench_path()
         template_file = template_file if template_file[:9] =='/private/' else f"/public{template_file}"
         path=f"{bench_path}/sites/{frappe.local.site}{template_file}"
-        wb = openpyxl.load_workbook(filename = path)
-        for ws in wb.worksheets:
-            process_worksheet(ws, doc, language, bench_path)
+        if path[-5:] == '.docx':
+            temp_file = process_docxtpl(path, doc)
+        else:
+            temp_file = openpyxl.load_workbook(filename = path)
+            for ws in temp_file.worksheets:
+                process_worksheet(ws, doc, language, bench_path)
+        in_memory_file = BytesIO()
+        temp_file.save(in_memory_file)
 
-        xlsx_file = BytesIO()
-        wb.save(xlsx_file)
-        frappe.response['filename'] = f'{template_name}_{doc.name}.xlsx'
-        frappe.response['filecontent'] = xlsx_file.getvalue()
+        file_bytes = in_memory_file.getvalue()
+        filename = f'{template_name}_{doc.name}.{path[-4:]}'
+
+        # #转换成pdf
+        # if path[-5:] == '.docx':
+        #     file_bytes = docx_to_pdf(file_bytes)
+        #     filename = f'{template_name}_{doc.name}.pdf'
+
+        frappe.response['filename'] = filename
+        frappe.response['filecontent'] = file_bytes
         frappe.response['type'] = 'binary'
-    except Exception as e:
+    except Exception as e:        
         traceback = frappe.get_traceback(with_context=True)
-        frappe.log_error("export excel open template file error", traceback)   
+        frappe.log_error("export excel open template file error", traceback)
+        frappe.msgprint(f"因错误： {str(e)} 单据未能正常导出，请联络管理员查看错误日志(Error Log)了解详情")   
+ 
+def docx_to_pdf(docx_bytes):
+    from docx import Document
+    from html2pdf import converter
+
+    try:
+        doc = Document(docx_bytes)
+        # Convert docx to HTML
+        html = doc.styles.default_font.element.xml
+        for paragraph in doc.paragraphs:
+            html += paragraph.element.xml
+        for table in doc.tables:
+            html += table.element.xml
+
+        # Create a temporary HTML file
+        with tempfile.NamedTemporaryFile(suffix='.html', delete=False) as html_file:
+            tmp_html_path = html_file.name 
+            html_file.write(html.encode('utf-8'))
+
+        # Convert HTML to PDF
+        with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as pdf_file:
+            tmp_pdf_path = pdf_file.name 
+            converter.convert(html_file.name, pdf_file.name)
+
+        with open(tmp_pdf_path, "rb") as f:
+            pdf_bytes = f.read()
+    except (IOError, docx.DocumentError):
+        traceback = frappe.get_traceback(with_context=True)
+        frappe.log_error("export excel open template file error", traceback)        
+    finally:
+        os.remove(tmp_html_path)  
+        os.remove(tmp_pdf_path)  
+
+    return pdf_bytes
+
+def process_docxtpl(template_file_name, doc, language=None, bench_path=None):
+    tpl = DocxTemplate(template_file_name)
+    #模板中支持{{字段名}} 或 {{doc.字段名}} 访问字段变量值
+    context = doc.as_dict()
+    context['doc'] = doc
+    tpl.render(context, frappe.get_jenv())
+
+    return tpl
 
 def process_worksheet(ws, doc, language=None, bench_path=None):
     max_row, max_column = find_max_data_row_and_column(ws)
