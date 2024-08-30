@@ -55,7 +55,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-07-30 21:27:33.658247",
+ "modified": "2024-08-26 07:59:11.403590",
  "modified_by": "Administrator",
  "module": "Export Excel Template",
  "name": "Excel Export Template",
@@ -73,6 +73,10 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
   }
  ],
  "sort_field": "modified",

@@ -4,7 +4,6 @@ from frappe import _
 from frappe.utils import strip_html
 from frappe.translate import print_language
 import os, json, re, openpyxl
-from docxtpl import DocxTemplate
 from openpyxl.drawing.image import Image
 from openpyxl.utils import get_column_letter
 from io import BytesIO
@@ -82,6 +81,8 @@ def docx_to_pdf(docx_bytes):
     return pdf_bytes
 
 def process_docxtpl(template_file_name, doc, language=None, bench_path=None):
+    from docxtpl import DocxTemplate
+
     tpl = DocxTemplate(template_file_name)
     #模板中支持{{字段名}} 或 {{doc.字段名}} 访问字段变量值
     context = doc.as_dict()
@@ -120,8 +121,7 @@ def process_worksheet(ws, doc, language=None, bench_path=None):
                 text = str(ws.cell(row=i, column=j).value or '')
                 if text and has_variable_string(text):
                     try:
-                        value = frappe.render_template(text, {'doc':doc, 'row':row})
-                        value = '' if value == 'None' else strip_html(value or '')
+                        value = frappe.render_template(text, {'doc':doc, 'row':row})                        
                         if value and value[0] == "/" and value[-4:] in ['.jpg','.png']:
                             #公开文件路径中要加public,私有文件不用加
                             file = value if value[:9]=='/private/' else f'/public{value}'
@@ -129,6 +129,7 @@ def process_worksheet(ws, doc, language=None, bench_path=None):
                             add_image(ws, i, j, path)
                             ws.cell(row=i, column=j).value = ''
                         else:
+                            value = strip_html(value or '').replace('None', '')
                             ws.cell(row=i, column=j).value = text if "{{ no such element:" in value else value
                     except:
                         if not text in logged_error and len(logged_error) < 10:
