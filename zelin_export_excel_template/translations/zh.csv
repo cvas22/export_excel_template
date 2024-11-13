@@ -5,3 +5,6 @@ Template File,模板文件
 Select Language,选择语言
 Is Multi Language,多语言
 "If ticked, user must select language in a popup before export to excel, in Excel template wrap labels in translate function _ e.g {{_('Item Code')}} as needed","如果勾选导出Excel时用户需选择语言，同时Excel模板中需调用_()函数翻译标签，类似这样{{_('Item Code')}}"
+Export File Name,导出文件名
+"Export file name by in jinja formula,default is {{template_name}}_{{doc.name}}.{{path[-4:]}} template name and docname","默认的导出文件名为{{template_name}}_{{doc.name}}.{{path[-4:]}}，模板名_单据名.文件名后缀，可使用doc，template_name，path(含后缀的文件名)"
+"Export file name incorrect, error message {0}, default filename used instead","导出文件名脚本代码不正确，错误消息：{0}，使用了系统默认导出文件名"

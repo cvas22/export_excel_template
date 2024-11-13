@@ -10,7 +10,9 @@
   "template_name",
   "section_break_bfst",
   "template_file",
-  "is_multi_language"
+  "is_multi_language",
+  "column_break_igcr",
+  "export_file_name"
  ],
  "fields": [
   {
@@ -51,11 +53,21 @@
    "fieldname": "is_multi_language",
    "fieldtype": "Check",
    "label": "Is Multi Language"
+  },
+  {
+   "fieldname": "column_break_igcr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Export file name by in jinja formula,default is {{template_name}}_{{doc.name}}.{{path[-4:]}} template name and docname",
+   "fieldname": "export_file_name",
+   "fieldtype": "Code",
+   "label": "Export File Name"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-09-10 14:16:15.539247",
+ "modified": "2024-11-13 18:13:34.982230",
  "modified_by": "Administrator",
  "module": "Export Excel Template",
  "name": "Excel Export Template",

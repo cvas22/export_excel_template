@@ -83,7 +83,9 @@ bench update --apps zelin_export_excel_template --pull --reset
 模板名称
 模板文件：上传已定义的Excel模板文件
 多语言：如果勾选导出Excel时用户需选择语言，同时Excel模板中需调用_()函数翻译标签，类似这样{{_('Item Code')}}
+导出文件名: python表达式，默认的导出文件名为{{template_name}}_{{doc.name}}.{{path[-4:]}}，模板名_单据名.文件名后缀，可使用doc，template_name，path(含后缀的文件名)
 
 三、单据导出excel文件
 
 
+本app也支持word文件模板

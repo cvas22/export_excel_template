@@ -13,7 +13,7 @@ from copy import copy
 logged_error = set()    #避免记录重复错误，超量记录错误
     
 @frappe.whitelist()
-def export_data(doc, template_file, template_name='', language=None):
+def export_data(doc, template_file, template_name='', export_file_name='', language=None):
     try:
         if isinstance(doc, str):
             doc = frappe.get_doc(json.loads(doc))
@@ -32,6 +32,11 @@ def export_data(doc, template_file, template_name='', language=None):
 
         file_bytes = in_memory_file.getvalue()
         filename = f'{template_name}_{doc.name}.{path[-4:]}'
+        if export_file_name:
+            try:
+                filename = frappe.render_template(export_file_name, {'doc':doc, 'template_name':template_name, 'path': path})
+            except Exception as e:                
+                frappe.msgprint(_("Export file name incorrect, error message {0}, default filename used instead").format(str(e)))
 
         # #转换成pdf
         # if path[-5:] == '.docx':
@@ -93,11 +98,14 @@ def process_docxtpl(template_file_name, doc, language=None, bench_path=None):
 
 def process_worksheet(ws, doc, language=None, bench_path=None):
     max_row, max_column = find_max_data_row_and_column(ws)
+    #避免处理太多无效数据格
+    max_row = max_row if max_row < 200 else 200
+    max_column = max_column if max_column < 50 else 50
     rows, row = [], frappe._dict()
     rows_count, cur_row_index= 0, -1
     i = 1   # row index
     with print_language(language):
-        while i<= max_row and i<2000:
+        while i<= max_row:
             for j in range(1, max_column+1):
                 if j==1:  #明细行第1列批注中设置子表字段,类似这样 rows=doc.items
                     comment = ws.cell(row=i, column=j).comment                
@@ -233,5 +241,5 @@ def find_max_data_row_and_column(ws):
 def get_export_excel_template():
     return frappe.get_all("Excel Export Template",
         filters = {'template_file': ['is','set']},
-        fields = ['template_name','template_file', 'is_multi_language', 'reference_doctype']
+        fields = ['template_name','template_file', 'export_file_name', 'is_multi_language', 'reference_doctype']
     )
