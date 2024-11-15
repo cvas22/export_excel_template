@@ -32,7 +32,7 @@ frappe.call({
                                                     doc:frm.doc, 
                                                     template_file:d.template_file,
                                                     template_name:d.template_name,
-                                                    export_file_name: d.export_file_name,
+                                                    export_file_name: d.export_file_name  || "",
                                                     language:values.language
                                                 }
                                             );
@@ -46,7 +46,7 @@ frappe.call({
                                         {
                                             doc: frm.doc, 
                                             template_file: d.template_file,
-                                            export_file_name: d.export_file_name,
+                                            export_file_name: d.export_file_name || "",
                                             template_name: d.template_name,
                                         }
                                     );
