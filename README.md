@@ -23,6 +23,7 @@ bench get-app https://gitee.com/yuzelin/zelin_export_excel_template.git
 bench install-app zelin_export_excel_template
 
 升级（之前安装过未拆分前版本的请谨慎更新）
+
 2.1、bench update 命令
 
 bench update --apps zelin_export_excel_template --pull --reset
