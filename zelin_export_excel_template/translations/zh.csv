@@ -12,3 +12,4 @@ Export PDF,导出PDF
 "PDF conversion failed. Error output: {0}","PDF转换失败，错误输出：{0}"
 "PDF file not found at expected location: {0}","未在预期位置找到PDF文件：{0}"
 "Export PDF error: {0}","导出PDF错误：{0}"
+Enable Export PDF,允许导出PDF

@@ -10,6 +10,7 @@
   "template_name",
   "section_break_bfst",
   "template_file",
+  "enable_export_pdf",
   "is_multi_language",
   "column_break_igcr",
   "export_file_name"
@@ -63,11 +64,18 @@
    "fieldname": "export_file_name",
    "fieldtype": "Code",
    "label": "Export File Name"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_export_pdf",
+   "fieldtype": "Check",
+   "label": "Enable Export PDF"
   }
  ],
+ "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-11-13 18:13:34.982230",
+ "modified": "2025-04-27 09:06:40.667337",
  "modified_by": "Administrator",
  "module": "Export Excel Template",
  "name": "Excel Export Template",
@@ -87,6 +95,7 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

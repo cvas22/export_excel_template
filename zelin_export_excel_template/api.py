@@ -260,7 +260,8 @@ def find_max_data_row_and_column(ws):
 def get_export_excel_template():
     return frappe.get_all("Excel Export Template",
         filters = {'template_file': ['is','set']},
-        fields = ['template_name','template_file', 'export_file_name', 'is_multi_language', 'reference_doctype']
+        fields = ['template_name','template_file', 'export_file_name', 
+            'is_multi_language', 'reference_doctype', 'enable_export_pdf']
     )
 
 @frappe.whitelist()

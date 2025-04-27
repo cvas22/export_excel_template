@@ -39,7 +39,7 @@ sudo apt-get install -y libreoffice-writer libreoffice-calc
 单据Excel模板导出功能
 
 概述
-类似打印格式，可为每个单据定义带字段变量与jinja表达式的excel模板，在单据表单界面导出当前单据内容到excel模板。
+类似打印格式，可为每个单据定义带字段变量与jinja表达式的excel模板，在单据表单界面导出当前单据内容到excel模板或pdf。
 
 场景1：基于销售出库单一键导出excel版装箱单，报关单，合同，形式发票与申报要素，交给货代去录入海关系统作报关申请。无此功能时，需手工逐单逐字段复制粘贴到对应excel模板，耗时耗力，容易错漏。
 
@@ -90,6 +90,7 @@ sudo apt-get install -y libreoffice-writer libreoffice-calc
 单据类型
 模板名称
 模板文件：上传已定义的Excel模板文件
+允许导出PDF: 勾选后表单界面会出现导出pdf下拉菜单
 多语言：如果勾选导出Excel时用户需选择语言，同时Excel模板中需调用_()函数翻译标签，类似这样{{_('Item Code')}}
 导出文件名: python表达式，默认的导出文件名为{{template_name}}_{{doc.name}}.{{path[-4:]}}，模板名_单据名.文件名后缀，可使用doc，template_name，path(含后缀的文件名)
 
@@ -110,7 +111,7 @@ sudo apt-get install -y libreoffice-writer libreoffice-calc
 使用方法：
 1. 在单据表单界面，每个导出模板都会显示两个按钮：
    - Export Excel：导出Excel格式
-   - Export PDF：导出PDF格式
+   - Export PDF：导出PDF格式（导出模板界面有勾选允许导出PDF)
 2. 如果模板支持多语言，会弹出语言选择对话框
 3. 生成的PDF文件会自动下载
 
