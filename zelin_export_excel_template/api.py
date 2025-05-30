@@ -170,10 +170,13 @@ def add_image(ws, row, column, path, width=0, height=0, scale=1.0):
         #缩放图片尺寸以便适应单元格尺寸
         column_letter = get_column_letter(column)
         row_height = ws.row_dimensions[row].height
+        if row_height is None:
+            row_height = ws.sheet_format.default_RowHeight
         col_width = ws.column_dimensions[column_letter].width
         col_width_pt = col_width * 5.25
+        row_height_pt = row_height * 5.25
         width_ratio = (col_width_pt * scale) / img.width
-        height_ratio = (row_height * scale) / img.height
+        height_ratio = (row_height_pt * scale) / img.height
         resize_ratio = min(width_ratio, height_ratio)
         img.width *= resize_ratio
         img.height *= resize_ratio        
